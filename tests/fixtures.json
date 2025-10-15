@@ -1,0 +1,164 @@
+{
+  "valid_statements": [
+    {
+      "statement": "AIA EAI Hin R v1.0",
+      "description": "Entirely AI, human-initiated, reviewed, no model"
+    },
+    {
+      "statement": "AIA EAI Ain Nr v1.0",
+      "description": "Entirely AI, AI-initiated, not reviewed"
+    },
+    {
+      "statement": "AIA EAI Hin Ain R GPT-4 v1.0",
+      "description": "Entirely AI, both initiatives, reviewed, with model"
+    },
+    {
+      "statement": "AIA PAI Hin R v1.0",
+      "description": "Primarily AI, no contributions, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA PAI Se Hin R v1.0",
+      "description": "Primarily AI, stylistic edits, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA PAI Ce Hin R Gemini 2.5 Pro v1.0",
+      "description": "Primarily AI, content edits, human-initiated, reviewed, with model"
+    },
+    {
+      "statement": "AIA PAI Nc Ain Nr v1.0",
+      "description": "Primarily AI, new content, AI-initiated, not reviewed"
+    },
+    {
+      "statement": "AIA PAI Se Ce Hin R v1.0",
+      "description": "Primarily AI, multiple contributions, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA PAI Se Ce Nc Hin Ain R Claude Sonnet 4.5 v1.0",
+      "description": "Primarily AI, all contributions, both initiatives, reviewed, with model"
+    },
+    {
+      "statement": "AIA HAb Hin R v1.0",
+      "description": "Human-AI blend, no contributions, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA HAb Se Hin R v1.0",
+      "description": "Human-AI blend, stylistic edits, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA HAb Ce Ain Nr v1.0",
+      "description": "Human-AI blend, content edits, AI-initiated, not reviewed"
+    },
+    {
+      "statement": "AIA HAb Nc Hin Ain R v1.0",
+      "description": "Human-AI blend, new content, both initiatives, reviewed"
+    },
+    {
+      "statement": "AIA HAb Se Ce Nc Hin R Copilot v1.0",
+      "description": "Human-AI blend, all contributions, human-initiated, reviewed, with model"
+    },
+    {
+      "statement": "AIA Ph Hin R v1.0",
+      "description": "Primarily human, no contributions, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA Ph Se Hin R v1.0",
+      "description": "Primarily human, stylistic edits, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA Ph Ce Ain Nr v1.0",
+      "description": "Primarily human, content edits, AI-initiated, not reviewed"
+    },
+    {
+      "statement": "AIA Ph Nc Hin Ain R v1.0",
+      "description": "Primarily human, new content, both initiatives, reviewed"
+    },
+    {
+      "statement": "AIA Ph Se Ce Hin R ChatGPT v1.0",
+      "description": "Primarily human, multiple contributions, human-initiated, reviewed, with model"
+    },
+    {
+      "statement": "AIA Eh Hin R v1.0",
+      "description": "Entirely human, human-initiated, reviewed"
+    },
+    {
+      "statement": "AIA Eh Ain Nr v1.0",
+      "description": "Entirely human, AI-initiated, not reviewed"
+    },
+    {
+      "statement": "AIA Eh Hin Ain R v1.0",
+      "description": "Entirely human, both initiatives, reviewed"
+    }
+  ],
+  "invalid_statements": [
+    {
+      "statement": "PAI Ce Hin R v1.0",
+      "error": "Statement must start with 'AIA'",
+      "description": "Missing AIA prefix"
+    },
+    {
+      "statement": "AIA",
+      "error": "Missing statement version",
+      "description": "Only AIA prefix, no components"
+    },
+    {
+      "statement": "AIA XYZ Hin R v1.0",
+      "error": "Invalid Proportion component: XYZ",
+      "description": "Invalid proportion abbreviation"
+    },
+    {
+      "statement": "AIA PAI Hin v1.0",
+      "error": "Statement must contain a Review component",
+      "description": "Missing review component"
+    },
+    {
+      "statement": "AIA PAI R v1.0",
+      "error": "Statement must contain at least one Initiative component",
+      "description": "Missing initiative component"
+    },
+    {
+      "statement": "AIA PAI Hin XYZ v1.0",
+      "error": "Invalid Review component: XYZ",
+      "description": "Invalid review abbreviation"
+    },
+    {
+      "statement": "AIA EAI Se Hin R v1.0",
+      "error": "Contributions cannot be specified for EAI",
+      "description": "Contributions with entirely AI"
+    },
+    {
+      "statement": "AIA EAI Ce Nc Hin R v1.0",
+      "error": "Contributions cannot be specified for EAI",
+      "description": "Multiple contributions with entirely AI"
+    },
+    {
+      "statement": "AIA Eh Se Hin R v1.0",
+      "error": "Contributions cannot be specified for Eh",
+      "description": "Contributions with entirely human"
+    },
+    {
+      "statement": "AIA Eh Ce Hin R v1.0",
+      "error": "Contributions cannot be specified for Eh",
+      "description": "Content edits with entirely human"
+    },
+    {
+      "statement": "",
+      "error": "Empty statement",
+      "description": "Empty string"
+    },
+    {
+      "statement": "AIA PAI Ce Hin R v2.0",
+      "error": "Unsupported statement version",
+      "description": "Unsupported version 2.0"
+    },
+    {
+      "statement": "AIA EAI Hin R v1.5",
+      "error": "Unsupported statement version",
+      "description": "Unsupported version 1.5"
+    },
+    {
+      "statement": "AIA PAI Ce Hin R",
+      "error": "Missing statement version",
+      "description": "Missing version string"
+    }
+  ]
+}

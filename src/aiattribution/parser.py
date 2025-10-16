@@ -33,12 +33,12 @@ def parse_statement(statement: str) -> AIAttribution:
     version_str = parts[-1]
     if version_str.startswith("v"):
         if version_str != "v1.0":
-            raise ParserError(f"Unsupported statement version; only v1.0 is supported.")
+            raise ParserError("Unsupported statement version; only v1.0 is supported.")
         else:
             version = version_str[1:]  # Remove "v" prefix
             parts = parts[:-1]
     else:
-        raise ParserError(f"Missing statement version")
+        raise ParserError("Missing statement version")
 
     parts = parts[1:]  # Remove "AIA"
 

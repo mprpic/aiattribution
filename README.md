@@ -42,9 +42,28 @@ uv tool install aiattribution
 
 ```bash
 # Create an AI Attribution statement
-uv run aia create
+$ aia create
+Create an AI Attribution Statement
+
+? How much of this work was created or assisted by AI? (Use arrow keys)
+   Entirely AI (EAI) - The work was entirely AI-generated.
+ » Primarily AI (PAI) - The work was primarily AI-generated.
+   Human-AI Blend (HAb) - The work was created with an even blend of human and AI contributions.
+   Primarily Human (Ph) - The work was primarily human-created.
+   Entirely Human (Eh) - This work was entirely human-created, without the use of AI.
+[...]
 ```
 ```bash
 # Understand an existing AI Attribution statement
-uv run aia interpret "AIA PAI Ce Hin R Gemini 2.5 Pro v1.0"
+$ aia interpret "AIA PAI Ce Hin R Gemini 2.5 Pro v1.0"
+AI Attribution Statement
+
+AIA PAI Ce Hin R Gemini 2.5 Pro v1.0
+
+Explanation
+
+The work was primarily AI-generated. AI was used to make content edits, such as changes to scope,
+information, and ideas. AI was prompted for its contributions, or AI assistance was enabled. AI-
+generated content was reviewed and approved. The following model(s) or application(s) were used:
+Gemini 2.5 Pro.
 ```

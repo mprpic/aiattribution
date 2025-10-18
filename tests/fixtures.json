@@ -2,91 +2,113 @@
   "valid_statements": [
     {
       "statement": "AIA EAI Hin R v1.0",
-      "description": "Entirely AI, human-initiated, reviewed, no model"
+      "expected_full": "AIA Entirely AI, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "EAI-Hin-R-1.0"
     },
     {
       "statement": "AIA EAI Ain Nr v1.0",
-      "description": "Entirely AI, AI-initiated, not reviewed"
+      "expected_full": "AIA Entirely AI, AI-initiated, No human review, v1.0",
+      "expected_url_path": "EAI-Ain-Nr-1.0"
     },
     {
       "statement": "AIA EAI Hin Ain R GPT-4 v1.0",
-      "description": "Entirely AI, both initiatives, reviewed, with model"
+      "expected_full": "AIA Entirely AI, Human-initiated, AI-initiated, Reviewed, GPT-4, v1.0",
+      "expected_url_path": "EAI-Hin-Ain-R-?model=GPT-4-1.0"
     },
     {
       "statement": "AIA PAI Hin R v1.0",
-      "description": "Primarily AI, no contributions, human-initiated, reviewed"
+      "expected_full": "AIA Primarily AI, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "PAI-Hin-R-1.0"
     },
     {
       "statement": "AIA PAI Se Hin R v1.0",
-      "description": "Primarily AI, stylistic edits, human-initiated, reviewed"
+      "expected_full": "AIA Primarily AI, Stylistic edits, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "PAI-Se-Hin-R-1.0"
     },
     {
       "statement": "AIA PAI Ce Hin R Gemini 2.5 Pro v1.0",
-      "description": "Primarily AI, content edits, human-initiated, reviewed, with model"
+      "expected_full": "AIA Primarily AI, Content edits, Human-initiated, Reviewed, Gemini 2.5 Pro, v1.0",
+      "expected_url_path": "PAI-Ce-Hin-R-?model=Gemini+2.5+Pro-1.0"
     },
     {
       "statement": "AIA PAI Nc Ain Nr v1.0",
-      "description": "Primarily AI, new content, AI-initiated, not reviewed"
+      "expected_full": "AIA Primarily AI, New content, AI-initiated, No human review, v1.0",
+      "expected_url_path": "PAI-Nc-Ain-Nr-1.0"
     },
     {
       "statement": "AIA PAI Se Ce Hin R v1.0",
-      "description": "Primarily AI, multiple contributions, human-initiated, reviewed"
+      "expected_full": "AIA Primarily AI, Stylistic edits, Content edits, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "PAI-Se-Ce-Hin-R-1.0"
     },
     {
       "statement": "AIA PAI Se Ce Nc Hin Ain R Claude Sonnet 4.5 v1.0",
-      "description": "Primarily AI, all contributions, both initiatives, reviewed, with model"
+      "expected_full": "AIA Primarily AI, Stylistic edits, Content edits, New content, Human-initiated, AI-initiated, Reviewed, Claude Sonnet 4.5, v1.0",
+      "expected_url_path": "PAI-Se-Ce-Nc-Hin-Ain-R-?model=Claude+Sonnet+4.5-1.0"
     },
     {
       "statement": "AIA HAb Hin R v1.0",
-      "description": "Human-AI blend, no contributions, human-initiated, reviewed"
+      "expected_full": "AIA Human-AI blend, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "HAb-Hin-R-1.0"
     },
     {
       "statement": "AIA HAb Se Hin R v1.0",
-      "description": "Human-AI blend, stylistic edits, human-initiated, reviewed"
+      "expected_full": "AIA Human-AI blend, Stylistic edits, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "HAb-Se-Hin-R-1.0"
     },
     {
       "statement": "AIA HAb Ce Ain Nr v1.0",
-      "description": "Human-AI blend, content edits, AI-initiated, not reviewed"
+      "expected_full": "AIA Human-AI blend, Content edits, AI-initiated, No human review, v1.0",
+      "expected_url_path": "HAb-Ce-Ain-Nr-1.0"
     },
     {
       "statement": "AIA HAb Nc Hin Ain R v1.0",
-      "description": "Human-AI blend, new content, both initiatives, reviewed"
+      "expected_full": "AIA Human-AI blend, New content, Human-initiated, AI-initiated, Reviewed, v1.0",
+      "expected_url_path": "HAb-Nc-Hin-Ain-R-1.0"
     },
     {
       "statement": "AIA HAb Se Ce Nc Hin R Copilot v1.0",
-      "description": "Human-AI blend, all contributions, human-initiated, reviewed, with model"
+      "expected_full": "AIA Human-AI blend, Stylistic edits, Content edits, New content, Human-initiated, Reviewed, Copilot, v1.0",
+      "expected_url_path": "HAb-Se-Ce-Nc-Hin-R-?model=Copilot-1.0"
     },
     {
       "statement": "AIA Ph Hin R v1.0",
-      "description": "Primarily human, no contributions, human-initiated, reviewed"
+      "expected_full": "AIA Primarily human, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "Ph-Hin-R-1.0"
     },
     {
       "statement": "AIA Ph Se Hin R v1.0",
-      "description": "Primarily human, stylistic edits, human-initiated, reviewed"
+      "expected_full": "AIA Primarily human, Stylistic edits, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "Ph-Se-Hin-R-1.0"
     },
     {
       "statement": "AIA Ph Ce Ain Nr v1.0",
-      "description": "Primarily human, content edits, AI-initiated, not reviewed"
+      "expected_full": "AIA Primarily human, Content edits, AI-initiated, No human review, v1.0",
+      "expected_url_path": "Ph-Ce-Ain-Nr-1.0"
     },
     {
       "statement": "AIA Ph Nc Hin Ain R v1.0",
-      "description": "Primarily human, new content, both initiatives, reviewed"
+      "expected_full": "AIA Primarily human, New content, Human-initiated, AI-initiated, Reviewed, v1.0",
+      "expected_url_path": "Ph-Nc-Hin-Ain-R-1.0"
     },
     {
       "statement": "AIA Ph Se Ce Hin R ChatGPT v1.0",
-      "description": "Primarily human, multiple contributions, human-initiated, reviewed, with model"
+      "expected_full": "AIA Primarily human, Stylistic edits, Content edits, Human-initiated, Reviewed, ChatGPT, v1.0",
+      "expected_url_path": "Ph-Se-Ce-Hin-R-?model=ChatGPT-1.0"
     },
     {
       "statement": "AIA Eh Hin R v1.0",
-      "description": "Entirely human, human-initiated, reviewed"
+      "expected_full": "AIA Entirely human, Human-initiated, Reviewed, v1.0",
+      "expected_url_path": "Eh-Hin-R-1.0"
     },
     {
       "statement": "AIA Eh Ain Nr v1.0",
-      "description": "Entirely human, AI-initiated, not reviewed"
+      "expected_full": "AIA Entirely human, AI-initiated, No human review, v1.0",
+      "expected_url_path": "Eh-Ain-Nr-1.0"
     },
     {
       "statement": "AIA Eh Hin Ain R v1.0",
-      "description": "Entirely human, both initiatives, reviewed"
+      "expected_full": "AIA Entirely human, Human-initiated, AI-initiated, Reviewed, v1.0",
+      "expected_url_path": "Eh-Hin-Ain-R-1.0"
     }
   ],
   "invalid_statements": [

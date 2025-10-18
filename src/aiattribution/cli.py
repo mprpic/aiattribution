@@ -91,9 +91,12 @@ def create():
             model=model,
         )
 
-        click.secho("\nAI Attribution Statement", bold=True)
-        click.echo(f"\n{attribution.to_statement()}\n")
-        click.secho("Explanation", bold=True)
+        click.secho("\nAI Attribution Statement\n", bold=True)
+        click.echo(f"Abbrev:\t{attribution.to_statement()}")
+        click.echo(f"Full:\t{attribution.to_full_statement()}")
+        click.echo(f"URL:\t{attribution.to_url()}")
+        click.echo(f"MD:\t[{attribution.to_statement()}]({attribution.to_url()})")
+        click.secho("\nExplanation", bold=True)
         click.echo(f"\n{wrap_explanation(attribution.to_explanation())}\n")
 
     except ValueError as e:

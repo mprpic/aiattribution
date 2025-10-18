@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from aiattribution.models import AIAttribution
 from aiattribution.parser import ParserError, parse_statement
 
 
@@ -16,18 +17,17 @@ def fixtures():
 def test_valid_statements(fixtures):
     for item in fixtures["valid_statements"]:
         statement = item["statement"]
-        description = item["description"]
 
         # Should not raise any exception
         attribution = parse_statement(statement)
 
         # Verify round-trip: parse -> to_statement should match original
         regenerated = attribution.to_statement()
-        assert regenerated == statement, f"Failed round-trip for: {description}"
+        assert regenerated == statement, f"Failed round-trip for: {statement}"
 
         # Verify explanation can be generated
         explanation = attribution.to_explanation()
-        assert explanation, f"Empty explanation for: {description}"
+        assert explanation, f"Empty explanation for: {statement}"
 
 
 def test_all_invalid_statements(fixtures):
@@ -87,3 +87,33 @@ class TestStatementComponents:
         initiative_abbrs = [i.abbr for i in attribution.initiative]
         assert "Hin" in initiative_abbrs
         assert "Ain" in initiative_abbrs
+
+
+def test_to_full_statement_format(fixtures):
+    """Test that to_full_statement() produces expected output for all valid statements."""
+    for item in fixtures["valid_statements"]:
+        statement = item["statement"]
+        expected_full = item["expected_full"]
+
+        attribution = parse_statement(statement)
+        actual_full = attribution.to_full_statement()
+
+        assert actual_full == expected_full, (
+            f"Full statement mismatch for '{statement}'\n"
+            f"Expected: {expected_full}\nActual: {actual_full}"
+        )
+
+
+def test_to_url_format(fixtures):
+    """Test that to_url() produces expected output for all valid statements."""
+    for item in fixtures["valid_statements"]:
+        statement = item["statement"]
+        expected_url_path = item["expected_url_path"]
+        expected_url = AIAttribution.STATEMENTS_BASE_URL + expected_url_path
+
+        attribution = parse_statement(statement)
+        actual_url = attribution.to_url()
+
+        assert actual_url == expected_url, (
+            f"URL mismatch for '{statement}'\nExpected: {expected_url}\nActual: {actual_url}"
+        )

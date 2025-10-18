@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from enum import Enum
 from typing import List, Optional
+from urllib.parse import urlencode
 
 
 class AIAttributionComponent(Enum):
@@ -20,13 +21,13 @@ class Proportion(AIAttributionComponent):
     PRIMARILY_AI = ("PAI", "Primarily AI", "The work was primarily AI-generated.")
     HUMAN_AI_BLEND = (
         "HAb",
-        "Human-AI Blend",
+        "Human-AI blend",
         "The work was created with an even blend of human and AI contributions.",
     )
-    PRIMARILY_HUMAN = ("Ph", "Primarily Human", "The work was primarily human-created.")
+    PRIMARILY_HUMAN = ("Ph", "Primarily human", "The work was primarily human-created.")
     ENTIRELY_HUMAN = (
         "Eh",
-        "Entirely Human",
+        "Entirely human",
         "This work was entirely human-created, without the use of AI.",
     )
 
@@ -36,17 +37,17 @@ class Contribution(AIAttributionComponent):
 
     STYLISTIC_EDITS = (
         "Se",
-        "Stylistic Edits",
+        "Stylistic edits",
         "AI was used to make stylistic edits, such as changes to structure, wording, and clarity.",
     )
     CONTENT_EDITS = (
         "Ce",
-        "Content Edits",
+        "Content edits",
         "AI was used to make content edits, such as changes to scope, information, and ideas.",
     )
     NEW_CONTENT = (
         "Nc",
-        "New Content",
+        "New content",
         "AI was used to make new content, such as text, images, analysis, and ideas.",
     )
 
@@ -56,12 +57,12 @@ class Initiative(AIAttributionComponent):
 
     HUMAN_INITIATED = (
         "Hin",
-        "Human-Initiated",
+        "Human-initiated",
         "AI was prompted for its contributions, or AI assistance was enabled.",
     )
     AI_INITIATED = (
         "Ain",
-        "AI-Initiated",
+        "AI-initiated",
         "The AI made proactive contributions, such as via auto-completion or unprompted changes.",
     )
 
@@ -70,12 +71,14 @@ class Review(AIAttributionComponent):
     """Whether AI-generated content was reviewed."""
 
     REVIEWED = ("R", "Reviewed", "AI-generated content was reviewed and approved.")
-    NO_REVIEW = ("Nr", "No Review", "AI-generated content was not reviewed.")
+    NO_REVIEW = ("Nr", "No human review", "AI-generated content was not reviewed.")
 
 
 @dataclass
 class AIAttribution:
     """AI Attribution statement."""
+
+    STATEMENTS_BASE_URL = "https://aiattribution.github.io/statements/"
 
     proportion: Proportion
     initiative: List[Initiative]
@@ -124,6 +127,44 @@ class AIAttribution:
         parts.append(f"v{self.version}")
 
         return " ".join(parts)
+
+    def to_full_statement(self) -> str:
+        """Convert to full AI Attribution statement string."""
+        self.validate()
+
+        parts = [self.proportion.display_name]
+
+        if self.contributions:
+            parts.extend([c.display_name for c in self.contributions])
+
+        parts.extend([i.display_name for i in self.initiative])
+        parts.append(self.review.display_name)
+
+        if self.model:
+            parts.append(self.model)
+
+        parts.append(f"v{self.version}")
+
+        return "AIA " + ", ".join(parts)
+
+    def to_url(self) -> str:
+        """Return URL to interpret AI Attribution statement."""
+        self.validate()
+
+        parts = [self.proportion.abbr]
+
+        if self.contributions:
+            parts.extend([c.abbr for c in self.contributions])
+
+        parts.extend([i.abbr for i in self.initiative])
+        parts.append(self.review.abbr)
+
+        url = f"{self.STATEMENTS_BASE_URL}{'-'.join(parts)}"
+        if self.model:
+            model_q = {"model": self.model}
+            url += f"-?{urlencode(model_q)}"
+        url += f"-{self.version}"
+        return url
 
     def to_explanation(self) -> str:
         """Convert to human-readable explanation."""
